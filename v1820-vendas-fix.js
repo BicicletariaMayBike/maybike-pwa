@@ -1,6 +1,8 @@
 /* May Bike ERP V18.2.0 - sequência segura de venda, histórico e impressão */
 (function(){
  'use strict';
+ // Helper global usado pelo app.js para formatar códigos com seis dígitos.
+ if(typeof window.pad6!=='function')window.pad6=function(value){return String(value==null?0:value).padStart(6,'0')};
  let lastSave=Promise.resolve(true),savingSale=false;
  const originalSave=window.save;
  if(typeof originalSave==='function'){
