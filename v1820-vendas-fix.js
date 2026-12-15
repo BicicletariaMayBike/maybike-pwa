@@ -52,16 +52,25 @@
    }finally{savingSale=false}
   };
  }
+ const originalRegistrar=window.registrarBikesVendidasPendentes;
+ if(typeof originalRegistrar==='function'){
+  window.registrarBikesVendidasPendentes=function(){
+   if(!Array.isArray(st.bikesVendidas))st.bikesVendidas=[];
+   if(!Array.isArray(st.vendas))st.vendas=[];
+   return originalRegistrar.apply(this,arguments);
+  };
+ }
  const originalVendas=window.vendas;
  if(typeof originalVendas==='function'){
   window.vendas=function(){
    if(!Array.isArray(st.vendas))st.vendas=[];
    if(!Array.isArray(st.os))st.os=[];
+   if(!Array.isArray(st.bikesVendidas))st.bikesVendidas=[];
    try{return originalVendas.apply(this,arguments)}
    catch(e){
     console.error('May Bike: erro ao carregar histórico de vendas',e);
     const page=document.getElementById('p-vendas');
-    if(page)page.innerHTML='<div class="card"><h3>Não foi possível carregar o histórico de vendas</h3><p>Os dados não foram apagados. O sistema encontrou um erro ao montar a tela. Abra o diagnóstico e envie a mensagem do console para corrigirmos.</p><button class="btn" onclick="v1802SyncNow(true)">Tentar sincronizar novamente</button></div>';
+    if(page)page.innerHTML='<div class="card"><h3>Não foi possível carregar o histórico de vendas</h3><p>Erro identificado: '+String(e&&e.message||e).replace(/[<>]/g,'')+'</p><pre style="white-space:pre-wrap;font-size:12px">'+String(e&&e.stack||'').replace(/[<>]/g,'')+'</pre><p>Os dados não foram apagados. Envie uma foto deste erro para corrigirmos.</p></div>';
    }
   };
  }
