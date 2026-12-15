@@ -1,8 +1,8 @@
-const CACHE_NAME = 'maybike-v18-pdv-cache-v15';
+const CACHE_NAME = 'maybike-v18-pdv-cache-v16';
 const APP_SHELL = [
   './','./index.html','./style.css',
   './app.js?v=1817','./pwa.js?v=1817','./hotfix-v155.js?v=1817','./hotfix-modulos-v155.js?v=1817',
-  './v156-estavel.js?v=1817','./v156-movimentacoes-caixa.js?v=1817','./v160-venda.js?v=1817','./v161-recibo.js?v=1817',
+  './v156-estavel.js?v=1817','./v156-movimentacoes-caixa.js?v=1817','./v160-venda.js?v=1817','./v161-recibo.js?v=1823',
   './v161-os-separadas.js?v=1817','./v170-gestao.js?v=1817','./v170-fix-mao-duplicada.js?v=1817','./v1702-os-itens-separados.js?v=1817',
   './v1703-impressao-profissional.js?v=1817','./v1704-faturamento-os.js?v=1817','./v180-creditos-recibos.js?v=1817','./v180-recibos.js?v=1817','./v180-crm.js?v=1817','./v1801-bike-venda.js?v=1817','./v1802-sync.js?v=1819','./v1803-recovery.js?v=1817','./v1804-cloudfix.js?v=1817','./v1810-montagens.js?v=1817','./v1816-recovery-bikes.js?v=1817','./v1817-persistencia.js?v=1817', './v1820-vendas-fix.js?v=1822',
   './manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/maybike-logo.png','./icons/maybike-logo-horizontal.png','./icons/maybike-logo-print.png'
